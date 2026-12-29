@@ -136,9 +136,10 @@ Token is an object of `jsmntok_t` type:
 		int size;        // Number of child (nested) tokens
 	} jsmntok_t;
 
-**Note:** string tokens point to the first character after
-the opening quote and the previous symbol before final quote. This was made 
-to simplify string extraction from JSON data.
+**Note:** token ranges are half-open: `start` is inclusive and `end` is
+exclusive. For string tokens, `start` points just after the opening quote and
+`end` points to the closing quote itself. The string contents can be extracted
+using `js + token.start` and a length of `token.end - token.start`.
 
 All job is done by `jsmn_parser` object. You can initialize a new parser using:
 
